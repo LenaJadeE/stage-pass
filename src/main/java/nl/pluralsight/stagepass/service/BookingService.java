@@ -42,6 +42,11 @@ public class BookingService {
                 .orElseThrow(() -> new RuntimeException("Concert not found"));
 
         // Compute total price
+        if (concert.getAvailableSeats() < booking.getNumberOfTickets()) {
+            throw new InsufficientSeatsException("Only " + concert.getAvailableSeats()
+                    + " seats left, but " + booking.getNumberOfTickets() + " were requested");
+        }
+
         booking.setTotalPrice(concert.getTicketPrice()
                 .multiply(BigDecimal.valueOf(booking.getNumberOfTickets())));
 
